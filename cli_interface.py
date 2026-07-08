@@ -100,15 +100,9 @@ def repl() -> None:
 
         # Evaluate as expression
         try:
-            result = core.evaluate_expression(line)
-            core.last_result = result
-            print(format_result(result))
-        except ZeroDivisionError:
-            print("Error: Division by zero.")
-        except (ValueError, InvalidOperation) as e:
-            print(f"Error: {e}")
+            result = core.process_input(line, 'algebraic')
+            print(result)
         except Exception as e:
-            # Catch‑all for unexpected errors, but keep the REPL alive
             print(f"Unexpected error: {e}")
 
 if __name__ == "__main__":
